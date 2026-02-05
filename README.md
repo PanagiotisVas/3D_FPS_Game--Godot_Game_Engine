@@ -1,12 +1,12 @@
-# 3D FPS Game Implementation (Godot Engine)
+# 3D FPS Game Implementation (Godot Game Engine)
 
 ![Status](https://img.shields.io/badge/Status-Completed-success)
 ![University](https://img.shields.io/badge/Context-University%20Project-blue)
-![Tech](https://img.shields.io/badge/Tech-GDScript%20%7C%20Spark%20%7C%20Godot%20%Game%20%Engine-orange)
+![Tech](https://img.shields.io/badge/Tech-GDScript%20%7C%20Spark%20%7C%20Godot%20Game%20Engine-orange)
 
-**University of Patras - CEID**
+**University of Patras, Greece - CEID**
 **Course:** Game Development
-**Student:** Vasilopoulos Panagiotis (ID: 1097453)
+**Student:** Vasilopoulos Panagiotis
 
 ## 🎮 Project Overview
 This project is a 3D First-Person Shooter (FPS) developed in the Godot Engine. It features a custom character controller, physics-based interactions, and combat mechanics.
