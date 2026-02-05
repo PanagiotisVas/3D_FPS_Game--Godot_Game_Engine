@@ -1,0 +1,211 @@
+[gd_scene load_steps=27 format=3 uid="uid://dilr6fq8gxm7f"]
+
+[ext_resource type="Script" uid="uid://bshhl8k7234r2" path="res://scripts/player.gd" id="1_0s3u6"]
+[ext_resource type="PackedScene" uid="uid://dkshqmlghi55w" path="res://scenes/BulletImpact.tscn" id="2_3v2ag"]
+[ext_resource type="PackedScene" uid="uid://neouu3qtj0d1" path="res://assets/low.fbx" id="2_fhbv5"]
+[ext_resource type="PackedScene" uid="uid://b2kmgfr8igbyc" path="res://assets/Futuristic Soldier.fbx" id="2_qm0ti"]
+[ext_resource type="Texture2D" uid="uid://4eclsho6xgpl" path="res://assets/low_Set_1_Diffuse.png" id="3_38am0"]
+[ext_resource type="PackedScene" uid="uid://2fmsn53l2pby" path="res://scenes/Grenade.tscn" id="3_f1ej7"]
+[ext_resource type="PackedScene" uid="uid://cop6gf0sml6vn" path="res://scenes/C4.tscn" id="4_oprun"]
+[ext_resource type="Texture2D" uid="uid://dqywcyggq6y2u" path="res://assets/low_Set_1_Specular.png" id="4_xfidv"]
+[ext_resource type="Texture2D" uid="uid://b72jajomp6pix" path="res://assets/low_Set_1_Normal.png" id="5_nxd4c"]
+[ext_resource type="Texture2D" uid="uid://coknnfkl2cw1a" path="res://assets/low_Set_1_Glossiness.png" id="6_o8o0x"]
+[ext_resource type="Texture2D" uid="uid://d4hnttnyp1h3s" path="res://assets/low_Set_2_Diffuse.png" id="7_xfidv"]
+[ext_resource type="Texture2D" uid="uid://b70r2ukh4k8av" path="res://assets/low_Set_2_Specular.png" id="8_0pev8"]
+[ext_resource type="Texture2D" uid="uid://bx7ehjmefnrkc" path="res://assets/low_Set_2_Normal.png" id="9_fytk8"]
+[ext_resource type="Texture2D" uid="uid://c7w1mxggqrige" path="res://assets/low_Set_2_Glossiness.png" id="10_clacw"]
+[ext_resource type="AudioStream" uid="uid://8i4k2kpkwn0s" path="res://audio/520934-ninebilly-ak-47-single-shot_mcT8IWiB.mp3" id="12_jej6c"]
+[ext_resource type="AudioStream" uid="uid://bd10cec20sqq6" path="res://audio/reload-sound.mp3" id="15_qfm1y"]
+[ext_resource type="PackedScene" uid="uid://cc0d5ew6ordx4" path="res://scenes/UI.tscn" id="16_a8ls1"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qm0ti"]
+resource_local_to_scene = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fhbv5"]
+albedo_texture = ExtResource("3_38am0")
+metallic = 1.0
+metallic_texture = ExtResource("4_xfidv")
+roughness_texture = ExtResource("6_o8o0x")
+normal_enabled = true
+normal_texture = ExtResource("5_nxd4c")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_38am0"]
+albedo_texture = ExtResource("7_xfidv")
+metallic = 1.0
+metallic_texture = ExtResource("8_0pev8")
+roughness_texture = ExtResource("10_clacw")
+normal_enabled = true
+normal_texture = ExtResource("9_fytk8")
+
+[sub_resource type="Animation" id="Animation_fytk8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.06917006, -0.0069040656, -0.007920094)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.014850241, -0.002482177, 0.13226421)]
+}
+
+[sub_resource type="Animation" id="Animation_md4yl"]
+resource_name = "Take 001"
+length = 5.0
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xr4px"]
+_data = {
+&"RESET": SubResource("Animation_fytk8"),
+&"Take 001": SubResource("Animation_md4yl")
+}
+
+[sub_resource type="Animation" id="Animation_0pev8"]
+resource_name = "recoil"
+length = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.06917006, -0.0069040656, -0.007920094), Vector3(0, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.014850241, -0.002482177, 0.13226421), Vector3(0, 0, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_a8ls1"]
+resource_name = "reload"
+length = 3.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.2, 0.42, 1.1, 1.22, 1.35, 1.94, 2.1, 2.2, 3.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.0048296154, -0.00048196316, 0.04260003), Vector3(-0.04961966, -0.024918497, -0.013693109), Vector3(-0.053716727, -0.025327325, -0.014162235), Vector3(-0.053716727, -0.025327325, -0.014162235), Vector3(-0.031032115, -0.023063064, 0.08163904), Vector3(-0.020593196, -0.022021055, 0.03879822), Vector3(-0.029254645, 0.001975298, 0.004758343), Vector3(-0.005117893, 0.024349153, -0.006022617), Vector3(-0.029, 0.002, 0.005), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.2, 0.42, 1.1, 1.22, 1.35, 1.94, 2.1, 2.2, 3.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-9.079136e-08, 0.82379556, 0.6178464), Vector3(-8.552731e-09, 1.097812, -0.20594876), Vector3(-7.60803e-09, 1.097812, 0.20594881), Vector3(-7.450581e-09, 1.097812, 0.20594881), Vector3(0, 1.097812, 1.0471976), Vector3(-1.5349299e-08, 1.097812, 0.22340214), Vector3(-0.62831855, -1.2199851, 1.5114552), Vector3(-0.83775806, -1.2199851, 1.5114552), Vector3(-0.62831855, -1.2199851, 1.5114552), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fytk8"]
+_data = {
+&"recoil": SubResource("Animation_0pev8"),
+&"reload": SubResource("Animation_a8ls1")
+}
+
+[node name="Player" type="CharacterBody3D" groups=["Player"]]
+script = ExtResource("1_0s3u6")
+impact_effect = ExtResource("2_3v2ag")
+grenade_scene = ExtResource("3_f1ej7")
+c4_scene = ExtResource("4_oprun")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_qm0ti")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+cull_mask = 1048573
+current = true
+
+[node name="WeaponPivot" type="Node3D" parent="Head/Camera3D"]
+transform = Transform3D(-0.11264348, -0.011243313, 0.99357176, -0.09931974, 0.9950554, 0, -0.98865914, -0.09868129, -0.1132032, 0.02, -0.092, -0.244)
+
+[node name="Gun" parent="Head/Camera3D/WeaponPivot" instance=ExtResource("2_fhbv5")]
+transform = Transform3D(0.9912673, -0.13184181, -0.0024818997, 0.13186432, 0.9911553, 0.01484969, 0.0005021387, -0.015047279, 0.9998863, -0.06917006, -0.0069040656, -0.007920094)
+
+[node name="gun" parent="Head/Camera3D/WeaponPivot/Gun/futuristic_ak" index="0"]
+transform = Transform3D(1, 2.9802322e-08, -1.4901161e-08, -2.9802322e-08, 1, 0, 0, 0, 1, -0.019606471, -0.011200041, 0.007845283)
+
+[node name="magazine" parent="Head/Camera3D/WeaponPivot/Gun/futuristic_ak/gun" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_fhbv5")
+
+[node name="optic" parent="Head/Camera3D/WeaponPivot/Gun/futuristic_ak/gun" index="1"]
+surface_material_override/0 = SubResource("StandardMaterial3D_38am0")
+
+[node name="firearm" parent="Head/Camera3D/WeaponPivot/Gun/futuristic_ak/gun" index="2"]
+surface_material_override/0 = SubResource("StandardMaterial3D_fhbv5")
+surface_material_override/1 = SubResource("StandardMaterial3D_38am0")
+
+[node name="charging_handle_2" parent="Head/Camera3D/WeaponPivot/Gun/futuristic_ak/bolt_carrier" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_fhbv5")
+
+[node name="charging_handle_1" parent="Head/Camera3D/WeaponPivot/Gun/futuristic_ak/bolt_carrier" index="1"]
+surface_material_override/0 = SubResource("StandardMaterial3D_fhbv5")
+
+[node name="bolt_carrier2" parent="Head/Camera3D/WeaponPivot/Gun/futuristic_ak/bolt_carrier" index="2"]
+surface_material_override/0 = SubResource("StandardMaterial3D_fhbv5")
+
+[node name="AnimationPlayer" parent="Head/Camera3D/WeaponPivot/Gun" index="1"]
+libraries = {
+&"": SubResource("AnimationLibrary_xr4px"),
+&"MyAnims": SubResource("AnimationLibrary_fytk8")
+}
+
+[node name="GunSound" type="AudioStreamPlayer" parent="Head/Camera3D/WeaponPivot/Gun"]
+stream = ExtResource("12_jej6c")
+
+[node name="ReloadSound" type="AudioStreamPlayer3D" parent="Head/Camera3D/WeaponPivot/Gun"]
+stream = ExtResource("15_qfm1y")
+
+[node name="BulletRay" type="RayCast3D" parent="Head/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.017703429, -0.07624847, 0)
+target_position = Vector3(0, 0, -100)
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+target_position = Vector3(0, 1.1, 0)
+
+[node name="Futuristic Soldier" parent="." instance=ExtResource("2_qm0ti")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Mesh1_Mesh1_055" parent="Futuristic Soldier" index="0"]
+layers = 2
+
+[node name="UI" parent="." instance=ExtResource("16_a8ls1")]
+
+[editable path="Head/Camera3D/WeaponPivot/Gun"]
+[editable path="Futuristic Soldier"]

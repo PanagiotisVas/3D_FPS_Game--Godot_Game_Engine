@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://cop6gf0sml6vn"]
+
+[ext_resource type="Script" uid="uid://bvfr37lxhjmkt" path="res://scripts/c_4.gd" id="1_4hyfb"]
+[ext_resource type="PackedScene" uid="uid://cf4tmc534uhcm" path="res://assets/mine.fbx" id="1_ey24x"]
+[ext_resource type="PackedScene" uid="uid://dnythd8qa8h16" path="res://scenes/Explosion.tscn" id="2_mw4o0"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_4hyfb"]
+height = 0.4572754
+radius = 1.2568359
+
+[node name="C4" type="RigidBody3D"]
+linear_damp = 5.0
+angular_damp = 5.0
+script = ExtResource("1_4hyfb")
+explosion_scene = ExtResource("2_mw4o0")
+
+[node name="mine" parent="." instance=ExtResource("1_ey24x")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+
+[node name="Plane" parent="mine" index="45"]
+visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.663265, 0.13775069, 0.014036581)
+shape = SubResource("CylinderShape3D_4hyfb")
+
+[editable path="mine"]

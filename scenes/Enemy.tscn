@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://barownpup70yr"]
+
+[ext_resource type="PackedScene" uid="uid://cexy0dne77j36" path="res://assets/Robot.fbx" id="1_3gvst"]
+[ext_resource type="Script" uid="uid://dej6qcmsrpv54" path="res://scripts/enemy.gd" id="1_55jtl"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mpr68"]
+radius = 3.8671875
+height = 7.929199
+
+[node name="Enemy" type="CharacterBody3D"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+script = ExtResource("1_55jtl")
+
+[node name="Robot" parent="." instance=ExtResource("1_3gvst")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.8132324, 0)
+shape = SubResource("CapsuleShape3D_mpr68")
+
+[editable path="Robot"]

@@ -1,0 +1,219 @@
+[gd_scene load_steps=19 format=3 uid="uid://b0gxfqsx6gaqn"]
+
+[ext_resource type="PackedScene" uid="uid://dilr6fq8gxm7f" path="res://scenes/player.tscn" id="1_nnsk1"]
+[ext_resource type="PackedScene" uid="uid://barownpup70yr" path="res://scenes/Enemy.tscn" id="2_rwgxs"]
+[ext_resource type="PackedScene" uid="uid://dryqvttalorta" path="res://scenes/map.tscn" id="3_4wyf3"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_e5uuo"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_nnsk1"]
+sky_material = SubResource("ProceduralSkyMaterial_e5uuo")
+
+[sub_resource type="Environment" id="Environment_rwgxs"]
+background_mode = 2
+sky = SubResource("Sky_nnsk1")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_71j4m"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4wyf3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nnsk1"]
+size = Vector3(11.3513565, 0.23806763, 9.017098)
+
+[sub_resource type="Animation" id="Animation_4wyf3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-47.773, 25.025, 19.045)]
+}
+
+[sub_resource type="Animation" id="Animation_rwgxs"]
+resource_name = "up_and_down"
+length = 8.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 4, 5, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-47.773, 25.025, 19.045), Vector3(-47.773, 25.025, 19.045), Vector3(-43.573, 0.207, 19.045), Vector3(-43.573, 0.207, 19.045), Vector3(-47.773, 25.025, 19.045)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_k0juu"]
+_data = {
+&"RESET": SubResource("Animation_4wyf3"),
+&"up_and_down": SubResource("Animation_rwgxs")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k0juu"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_71j4m"]
+material = SubResource("StandardMaterial3D_k0juu")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_nnsk1"]
+
+[sub_resource type="Animation" id="Animation_i7141"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StaticBody3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_qfnet"]
+resource_name = "move_side"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StaticBody3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(15.542006, 0, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4mrxx"]
+_data = {
+&"RESET": SubResource("Animation_i7141"),
+&"move_side": SubResource("Animation_qfnet")
+}
+
+[node name="World" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_energy = 3.474
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_rwgxs")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(3.5345445, 0, 0, 0, 0.27695248, 0, 0, 0, 3.922539, -0.025870815, 24.427658, 54.02163)
+use_collision = true
+size = Vector3(41.592552, 5, 15.52832)
+material = SubResource("StandardMaterial3D_71j4m")
+
+[node name="Player" parent="." instance=ExtResource("1_nnsk1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1622629, 0)
+
+[node name="Elevator" type="AnimatableBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.773, 25.025, 19.045)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Elevator"]
+use_collision = true
+size = Vector3(11.24353, 0.2, 9.004944)
+material = SubResource("StandardMaterial3D_4wyf3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Elevator"]
+shape = SubResource("BoxShape3D_nnsk1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Elevator"]
+libraries = {
+&"": SubResource("AnimationLibrary_k0juu")
+}
+autoplay = "up_and_down"
+
+[node name="TargetRoot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.595844, 30.226362, 70.51655)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="TargetRoot"]
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="TargetRoot/StaticBody3D"]
+use_collision = true
+mesh = SubResource("SphereMesh_71j4m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TargetRoot/StaticBody3D"]
+shape = SubResource("SphereShape3D_nnsk1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TargetRoot"]
+libraries = {
+&"": SubResource("AnimationLibrary_4mrxx")
+}
+autoplay = "move_side"
+
+[node name="Enemy" parent="." instance=ExtResource("2_rwgxs")]
+transform = Transform3D(-0.6269548, 0, 0.4969182, 0, 0.8, 0, -0.4969182, 0, -0.6269548, 31.386885, 4.026963, -48.56587)
+
+[node name="Enemy15" parent="." instance=ExtResource("2_rwgxs")]
+transform = Transform3D(0.67093647, 0, -0.43571123, 0, 0.8, 0, 0.43571123, 0, 0.67093647, -11.13659, 3.9758365, 39.29716)
+
+[node name="Enemy14" parent="." instance=ExtResource("2_rwgxs")]
+transform = Transform3D(-0.8, 0, -6.9938224e-08, 0, 0.8, 0, 6.9938224e-08, 0, -0.8, -28.951553, 4.0256853, -34.949398)
+
+[node name="Enemy13" parent="." instance=ExtResource("2_rwgxs")]
+transform = Transform3D(0.69212115, 0, 0.4012086, 0, 0.8, 0, -0.4012086, 0, 0.69212115, 29.683271, 4.0136085, 45.27708)
+
+[node name="Enemy12" parent="." instance=ExtResource("2_rwgxs")]
+transform = Transform3D(-0.8, 0, -1.2079664e-07, 0, 0.8, 0, 1.2079664e-07, 0, -0.8, -34.063995, 4.0256853, -41.570812)
+
+[node name="Enemy11" parent="." instance=ExtResource("2_rwgxs")]
+transform = Transform3D(-0.08639945, 0, -0.7953208, 0, 0.8, 0, 0.7953208, 0, -0.08639945, -34.038486, 4.000146, 19.343164)
+
+[node name="Enemy10" parent="." instance=ExtResource("2_rwgxs")]
+transform = Transform3D(-0.8, 0, -1.2079664e-07, 0, 0.8, 0, 1.2079664e-07, 0, -0.8, -34.184597, 4.0256853, -34.78168)
+
+[node name="Enemy9" parent="." instance=ExtResource("2_rwgxs")]
+transform = Transform3D(-0.8, 0, -6.9938224e-08, 0, 0.8, 0, 6.9938224e-08, 0, -0.8, -23.43893, 4.0256844, -42.26013)
+
+[node name="Enemy8" parent="." instance=ExtResource("2_rwgxs")]
+transform = Transform3D(-0.2578126, 0, -0.7573194, 0, 0.8, 0, 0.7573194, 0, -0.2578126, -35.838898, 4.0114765, -8.41092)
+
+[node name="Enemy16" parent="." instance=ExtResource("2_rwgxs")]
+transform = Transform3D(0.0905626, 0, -0.7948575, 0, 0.8, 0, 0.7948575, 0, 0.0905626, -51.424896, 29.128025, 55.234833)
+
+[node name="Enemy17" parent="." instance=ExtResource("2_rwgxs")]
+transform = Transform3D(0.29839024, 0, 0.742269, 0, 0.8, 0, -0.742269, 0, 0.29839024, 25.135181, 29.128025, 64.854706)
+
+[node name="Enemy18" parent="." instance=ExtResource("2_rwgxs")]
+transform = Transform3D(-0.046051245, 0, 0.79867345, 0, 0.8, 0, -0.79867345, 0, -0.046051245, 35.57575, 29.128025, 43.07602)
+
+[node name="Enemy7" parent="." instance=ExtResource("2_rwgxs")]
+transform = Transform3D(-0.30356485, 0, 0.7401678, 0, 0.8, 0, -0.7401678, 0, -0.30356485, 22.449368, 4.0269623, -13.705317)
+
+[node name="Enemy6" parent="." instance=ExtResource("2_rwgxs")]
+transform = Transform3D(-0.8, 0, -6.9938224e-08, 0, 0.8, 0, 6.9938224e-08, 0, -0.8, -23.70048, 4.0256853, -34.97811)
+
+[node name="Enemy5" parent="." instance=ExtResource("2_rwgxs")]
+transform = Transform3D(-0.8, 0, -1.2079664e-07, 0, 0.8, 0, 1.2079664e-07, 0, -0.8, -28.893341, 4.0256853, -42.20981)
+
+[node name="Enemy4" parent="." instance=ExtResource("2_rwgxs")]
+transform = Transform3D(0.7970762, 0, 0.06833354, 0, 0.8, 0, -0.06833354, 0, 0.7970762, -1.0483232, 3.9595973, 44.0838)
+
+[node name="Enemy2" parent="." instance=ExtResource("2_rwgxs")]
+transform = Transform3D(0.027919596, 0, 0.7995127, 0, 0.8, 0, -0.7995127, 0, 0.027919596, 27.788902, 4.0666256, 3.0138154)
+
+[node name="Enemy3" parent="." instance=ExtResource("2_rwgxs")]
+transform = Transform3D(-0.6928203, 0, 0.40000007, 0, 0.8, 0, -0.40000007, 0, -0.6928203, 18.075653, 4.0674906, -20.689648)
+
+[node name="Map" parent="." instance=ExtResource("3_4wyf3")]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 24.825653, 0)

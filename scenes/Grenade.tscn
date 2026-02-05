@@ -1,0 +1,47 @@
+[gd_scene load_steps=13 format=3 uid="uid://2fmsn53l2pby"]
+
+[ext_resource type="Script" uid="uid://dwd8d2jcnx0wa" path="res://scripts/grenade.gd" id="1_rssef"]
+[ext_resource type="PackedScene" uid="uid://bopfxfw4dt4wg" path="res://assets/grenade_skined.fbx" id="1_vb7eo"]
+[ext_resource type="PackedScene" uid="uid://dnythd8qa8h16" path="res://scenes/Explosion.tscn" id="2_gsmc7"]
+[ext_resource type="Texture2D" uid="uid://dlsbjm5bon3q1" path="res://assets/Grenade_[Albedo].png" id="4_fbfjf"]
+[ext_resource type="Texture2D" uid="uid://dqpei3owbr0h2" path="res://assets/Grenade_[AO].png" id="5_xdsdh"]
+[ext_resource type="Texture2D" uid="uid://dairq8sr14o3w" path="res://assets/Grenade_[Emissive].png" id="6_onaxe"]
+[ext_resource type="Texture2D" uid="uid://d2wjkeftxm3mn" path="res://assets/Grenade_[metalness].png" id="7_1rirf"]
+[ext_resource type="Texture2D" uid="uid://c1vmywd7u1m42" path="res://assets/Grenade_[Normal].png" id="8_xwsc0"]
+[ext_resource type="Texture2D" uid="uid://blmbk8rsb1vsh" path="res://assets/Grenade_[Roughness].png" id="9_xi8uj"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5sonw"]
+bounce = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gsmc7"]
+albedo_texture = ExtResource("4_fbfjf")
+metallic = 1.0
+metallic_texture = ExtResource("7_1rirf")
+roughness_texture = ExtResource("9_xi8uj")
+emission_enabled = true
+emission_texture = ExtResource("6_onaxe")
+normal_enabled = true
+normal_texture = ExtResource("8_xwsc0")
+ao_enabled = true
+ao_texture = ExtResource("5_xdsdh")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rssef"]
+radius = 0.07324219
+height = 0.27436066
+
+[node name="Grenade" type="RigidBody3D"]
+physics_material_override = SubResource("PhysicsMaterial_5sonw")
+script = ExtResource("1_rssef")
+explosion_scene = ExtResource("2_gsmc7")
+
+[node name="grenade_skined" parent="." instance=ExtResource("1_vb7eo")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="Grenade" parent="grenade_skined/Root/Skeleton3D" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_gsmc7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0069500096, 0.11891556, 0)
+shape = SubResource("CapsuleShape3D_rssef")
+
+[editable path="grenade_skined"]

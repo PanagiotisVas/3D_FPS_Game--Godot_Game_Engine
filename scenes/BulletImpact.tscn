@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://dkshqmlghi55w"]
+
+[ext_resource type="Script" uid="uid://n5lsg5g8evrl" path="res://scripts/bullet.gd" id="1_2nej4"]
+[ext_resource type="AudioStream" uid="uid://budax124bk7kj" path="res://audio/237438__noisecollector__bulletimpact_metal1.wav" id="2_u7736"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8xqc3"]
+spread = 180.0
+initial_velocity_min = 3.0
+initial_velocity_max = 5.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2nej4"]
+albedo_color = Color(0.96862745, 0.75686276, 0.23921569, 1)
+emission_enabled = true
+emission = Color(0.99999994, 0.48800266, 0.06399603, 1)
+emission_energy_multiplier = 5.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_u7736"]
+material = SubResource("StandardMaterial3D_2nej4")
+size = Vector3(0.02, 0.02, 0.1)
+
+[node name="BulletImpact" type="GPUParticles3D"]
+emitting = false
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_8xqc3")
+draw_pass_1 = SubResource("BoxMesh_u7736")
+script = ExtResource("1_2nej4")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("2_u7736")
+autoplay = true
